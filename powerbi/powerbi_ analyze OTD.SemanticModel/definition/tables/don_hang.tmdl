@@ -1,0 +1,334 @@
+table don_hang
+	lineageTag: de84b2db-4ecf-5981-af54-d5060a482438
+
+	measure 'Tổng đơn' = COUNTROWS(don_hang)
+		formatString: #,0
+		lineageTag: 88c76a34-1a9e-5c28-9a72-708440b96427
+
+	measure 'Đơn không hủy' = CALCULATE([Tổng đơn], don_hang[Hủy] = 0)
+		formatString: #,0
+		lineageTag: f8bd5e3c-d059-5a87-a267-c5b717061ae5
+
+	measure 'Đơn trễ' = CALCULATE([Tổng đơn], don_hang[Trễ] = 1)
+		formatString: #,0
+		lineageTag: 33ad4852-ef70-54c4-8866-63a3bc58aa19
+
+	measure 'Tỷ lệ trễ' = DIVIDE([Đơn trễ], [Đơn không hủy])
+		formatString: 0.0%
+		lineageTag: 87e2bc17-105c-5383-b368-af68cad12e97
+
+	measure 'Tỷ lệ đúng hẹn (OTD)' = DIVIDE(CALCULATE([Tổng đơn], don_hang[Đúng hẹn] = 1), [Đơn không hủy])
+		formatString: 0.0%
+		lineageTag: e87cf57d-44a6-5ae1-912f-cca3243d5c03
+
+	measure 'Tỷ lệ hủy' = DIVIDE(CALCULATE([Tổng đơn], don_hang[Hủy] = 1), [Tổng đơn])
+		formatString: 0.0%
+		lineageTag: 3ce8c087-7286-5b84-ad2b-217aee5ade83
+
+	measure 'Ngày cam kết TB' = CALCULATE(AVERAGE(don_hang[Ngày cam kết]), don_hang[Hủy] = 0)
+		formatString: 0.0
+		lineageTag: 5891a3cc-60a8-570b-a12f-7d972bcdc97a
+
+	measure 'Ngày thực tế TB' = CALCULATE(AVERAGE(don_hang[Ngày thực tế]), don_hang[Hủy] = 0)
+		formatString: 0.0
+		lineageTag: 5a43c151-ec1a-508e-8168-40af6d600d80
+
+	measure 'Độ trễ TB khi trễ' = CALCULATE(AVERAGE(don_hang[Độ trễ (ngày)]), don_hang[Trễ] = 1)
+		formatString: 0.0
+		lineageTag: b8fec42c-a066-5ba0-8179-c485647de0b1
+
+	measure '% đơn theo độ trễ' = DIVIDE([Đơn không hủy], CALCULATE([Đơn không hủy], ALL(don_hang[Độ trễ (ngày)])))
+		formatString: 0.0%
+		lineageTag: 8a9955d2-5948-54d5-817e-1bc9e736ac0d
+
+	measure 'Rủi ro trễ dự báo' = AVERAGE(don_hang[Xác suất trễ])
+		formatString: 0.0%
+		lineageTag: 29b08ae7-da3a-510d-a507-9fee47fb084b
+
+	measure 'Đơn test' = CALCULATE([Tổng đơn], don_hang[Tập dữ liệu] = "test")
+		formatString: #,0
+		lineageTag: 5049e191-a822-5951-8371-4a254210db25
+
+	measure 'Độ chính xác dự báo' = DIVIDE(CALCULATE([Đơn test], don_hang[Kết quả dự báo] = "Đúng"), [Đơn test])
+		formatString: 0.0%
+		lineageTag: 68d3b87d-f250-5f53-ba36-9542b10f52bc
+
+	measure 'Bỏ sót (test)' = CALCULATE([Đơn test], don_hang[Kết quả dự báo] = "Bỏ sót")
+		formatString: #,0
+		lineageTag: 62f9c1d9-fdf3-50b6-8e55-2be5413fdcea
+
+	measure 'Báo nhầm (test)' = CALCULATE([Đơn test], don_hang[Kết quả dự báo] = "Báo nhầm")
+		formatString: #,0
+		lineageTag: 6b16603b-9d50-545d-89a2-3b56940ef7db
+
+	column 'Mã đơn'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b6ac25f-38f2-5b96-9b81-1e0c6fb9dd2b
+		summarizeBy: none
+		sourceColumn: Mã đơn
+
+		annotation SummarizationSetBy = User
+
+	column 'Ngày đặt'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bba2ad35-915d-52b7-a7e0-ff01ac41ceca
+		summarizeBy: none
+		sourceColumn: Ngày đặt
+
+		annotation SummarizationSetBy = User
+
+	column 'Tháng đặt'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f316c1c0-d9c6-5e5f-b220-c0cc5cd44b73
+		summarizeBy: none
+		sourceColumn: Tháng đặt
+
+		variation Variation
+			isDefault
+			relationship: 2cdbf20e-8046-4c22-9ee5-72526206c91c
+			defaultHierarchy: LocalDateTable_5ea5882d-55ba-4038-89b3-9f271542e8c9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Giờ đặt'
+		dataType: int64
+		formatString: 0
+		lineageTag: 07e972f6-f038-5f20-aa4f-d7c46d0f0400
+		summarizeBy: none
+		sourceColumn: Giờ đặt
+
+		annotation SummarizationSetBy = User
+
+	column 'Buổi đặt'
+		dataType: string
+		lineageTag: 2cee8c95-c858-59dc-a5ba-4b0ce7ef27c0
+		summarizeBy: none
+		sourceColumn: Buổi đặt
+
+		annotation SummarizationSetBy = User
+
+	column Thứ
+		dataType: string
+		lineageTag: 607df17e-e7fa-50d6-aa99-5f0ef314989f
+		summarizeBy: none
+		sourceColumn: Thứ
+		sortByColumn: 'Thứ (số)'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ (số)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d3dc2fe-a7d0-5f2f-abb7-2ddf86f9e8b2
+		summarizeBy: none
+		sourceColumn: Thứ (số)
+
+		annotation SummarizationSetBy = User
+
+	column 'Cuối tuần'
+		dataType: string
+		lineageTag: a2e42217-0b3e-52fa-b268-3e8fedf630ec
+		summarizeBy: none
+		sourceColumn: Cuối tuần
+
+		annotation SummarizationSetBy = User
+
+	column 'Phương thức giao'
+		dataType: string
+		lineageTag: c78c5d49-fd54-5dc4-8db2-0017f6e5d168
+		summarizeBy: none
+		sourceColumn: Phương thức giao
+		sortByColumn: 'Thứ tự phương thức'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ tự phương thức'
+		dataType: int64
+		formatString: 0
+		lineageTag: 49af9746-a30e-5ff5-bfe4-05f1e267d319
+		summarizeBy: none
+		sourceColumn: Thứ tự phương thức
+
+		annotation SummarizationSetBy = User
+
+	column 'Tình trạng giao'
+		dataType: string
+		lineageTag: 6d204003-57d7-59e0-917a-b67a9de2acdd
+		summarizeBy: none
+		sourceColumn: Tình trạng giao
+
+		annotation SummarizationSetBy = User
+
+	column Trễ
+		dataType: int64
+		formatString: 0
+		lineageTag: e6670d12-986b-5d8c-b50b-bd1c82b90e2f
+		summarizeBy: sum
+		sourceColumn: Trễ
+
+		annotation SummarizationSetBy = User
+
+	column 'Đúng hẹn'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e0284ee-b1e2-55b7-8759-8d1920f9c0ed
+		summarizeBy: sum
+		sourceColumn: Đúng hẹn
+
+		annotation SummarizationSetBy = User
+
+	column Hủy
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e3593e9-f937-5340-ab7c-525f5e173768
+		summarizeBy: sum
+		sourceColumn: Hủy
+
+		annotation SummarizationSetBy = User
+
+	column 'Ngày cam kết'
+		dataType: int64
+		formatString: 0
+		lineageTag: 901a01ae-89e9-536e-9600-ff1aab4ba8e6
+		summarizeBy: none
+		sourceColumn: Ngày cam kết
+
+		annotation SummarizationSetBy = User
+
+	column 'Ngày thực tế'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4beff6be-999f-5b82-a8e8-1b91d8e3e490
+		summarizeBy: none
+		sourceColumn: Ngày thực tế
+
+		annotation SummarizationSetBy = User
+
+	column 'Độ trễ (ngày)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 647ddc83-c798-5e8e-a550-f26b28d7a736
+		summarizeBy: none
+		sourceColumn: Độ trễ (ngày)
+
+		annotation SummarizationSetBy = User
+
+	column 'Thị trường'
+		dataType: string
+		lineageTag: 3e201b74-d9d6-59c5-96a7-7515df05dbb8
+		summarizeBy: none
+		sourceColumn: Thị trường
+
+		annotation SummarizationSetBy = User
+
+	column 'Khu vực'
+		dataType: string
+		lineageTag: 11f64235-cd58-5c0f-bdb6-575379f5ae76
+		summarizeBy: none
+		sourceColumn: Khu vực
+
+		annotation SummarizationSetBy = User
+
+	column 'Quốc gia'
+		dataType: string
+		lineageTag: 5a75ba9f-7835-5b1a-adf4-eba0ea18bfdc
+		summarizeBy: none
+		sourceColumn: Quốc gia
+
+		annotation SummarizationSetBy = User
+
+	column 'Nhóm khách hàng'
+		dataType: string
+		lineageTag: cb556e54-62f4-590e-aee0-1eef19e1e383
+		summarizeBy: none
+		sourceColumn: Nhóm khách hàng
+
+		annotation SummarizationSetBy = User
+
+	column 'Hình thức thanh toán'
+		dataType: string
+		lineageTag: db67f74d-bb87-503a-8b9f-250972cebb7e
+		summarizeBy: none
+		sourceColumn: Hình thức thanh toán
+
+		annotation SummarizationSetBy = User
+
+	column 'Số dòng sản phẩm'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bcf6cfa-7025-5744-865c-50cb48cded7d
+		summarizeBy: none
+		sourceColumn: Số dòng sản phẩm
+
+		annotation SummarizationSetBy = User
+
+	column 'Giá trị đơn'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4160562d-25dd-53d0-951a-1e38619df753
+		summarizeBy: sum
+		sourceColumn: Giá trị đơn
+
+		annotation SummarizationSetBy = User
+
+	column 'Tập dữ liệu'
+		dataType: string
+		lineageTag: e4d66ced-fccb-5d54-9737-1ad4acb4e6c4
+		summarizeBy: none
+		sourceColumn: Tập dữ liệu
+
+		annotation SummarizationSetBy = User
+
+	column 'Xác suất trễ'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ac848649-18f6-5b63-9197-1ede6dca361d
+		summarizeBy: none
+		sourceColumn: Xác suất trễ
+
+		annotation SummarizationSetBy = User
+
+	column Ngưỡng
+		dataType: double
+		formatString: 0.00
+		lineageTag: 43976162-ff19-5196-904f-4a63d1fbe514
+		summarizeBy: none
+		sourceColumn: Ngưỡng
+
+		annotation SummarizationSetBy = User
+
+	column 'Dự báo trễ'
+		dataType: int64
+		formatString: 0
+		lineageTag: 33fa360b-70f3-5a8e-bc1d-9ff52ffcbca5
+		summarizeBy: none
+		sourceColumn: Dự báo trễ
+
+		annotation SummarizationSetBy = User
+
+	column 'Kết quả dự báo'
+		dataType: string
+		lineageTag: 78daead4-2f4b-5d4a-8070-9585d7b18e85
+		summarizeBy: none
+		sourceColumn: Kết quả dự báo
+
+		annotation SummarizationSetBy = User
+
+	partition don_hang = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("e:\phân tích hiệu suất giao hàng\powerbi\don_hang.csv"),[Delimiter=",", Columns=29, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"Tập dữ liệu", "Xác suất trễ", "Ngưỡng", "Dự báo trễ", "Kết quả dự báo"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Mã đơn", Int64.Type}, {"Ngày đặt", type datetime}, {"Tháng đặt", type date}, {"Giờ đặt", Int64.Type}, {"Buổi đặt", type text}, {"Thứ", type text}, {"Thứ (số)", Int64.Type}, {"Cuối tuần", type text}, {"Phương thức giao", type text}, {"Thứ tự phương thức", Int64.Type}, {"Tình trạng giao", type text}, {"Trễ", Int64.Type}, {"Đúng hẹn", Int64.Type}, {"Hủy", Int64.Type}, {"Ngày cam kết", Int64.Type}, {"Ngày thực tế", Int64.Type}, {"Độ trễ (ngày)", Int64.Type}, {"Thị trường", type text}, {"Khu vực", type text}, {"Quốc gia", type text}, {"Nhóm khách hàng", type text}, {"Hình thức thanh toán", type text}, {"Số dòng sản phẩm", Int64.Type}, {"Giá trị đơn", type number}, {"Tập dữ liệu", type text}, {"Xác suất trễ", type number}, {"Ngưỡng", type number}, {"Dự báo trễ", Int64.Type}, {"Kết quả dự báo", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

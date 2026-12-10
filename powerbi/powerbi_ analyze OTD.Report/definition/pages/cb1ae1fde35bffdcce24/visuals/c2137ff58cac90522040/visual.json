@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "c2137ff58cac90522040",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 0,
+    "height": 100,
+    "width": 405,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Độ chính xác dự báo"
+                }
+              },
+              "queryRef": "don_hang.Độ chính xác dự báo",
+              "nativeQueryRef": "Độ chính xác dự báo"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

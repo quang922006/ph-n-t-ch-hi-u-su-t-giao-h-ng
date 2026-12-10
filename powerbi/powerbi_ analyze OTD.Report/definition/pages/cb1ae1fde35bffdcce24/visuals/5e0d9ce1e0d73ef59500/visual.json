@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5e0d9ce1e0d73ef59500",
+  "position": {
+    "x": 648,
+    "y": 132,
+    "z": 4000,
+    "height": 290,
+    "width": 616,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kich_ban_cam_ket"
+                    }
+                  },
+                  "Property": "Kịch bản"
+                }
+              },
+              "queryRef": "kich_ban_cam_ket.Kịch bản",
+              "nativeQueryRef": "Kịch bản",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kich_ban_cam_ket"
+                    }
+                  },
+                  "Property": "Tỷ lệ trễ KB"
+                }
+              },
+              "queryRef": "kich_ban_cam_ket.Tỷ lệ trễ KB",
+              "nativeQueryRef": "Tỷ lệ trễ KB"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ trễ nếu sửa cam kết (cộng dồn)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

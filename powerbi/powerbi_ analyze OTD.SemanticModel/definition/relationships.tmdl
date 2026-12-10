@@ -1,0 +1,5 @@
+relationship 2cdbf20e-8046-4c22-9ee5-72526206c91c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: don_hang.'Tháng đặt'
+	toColumn: LocalDateTable_5ea5882d-55ba-4038-89b3-9f271542e8c9.Date
+

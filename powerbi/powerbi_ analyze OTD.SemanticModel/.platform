@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "powerbi_ analyze OTD"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6594d804-8b15-4fd4-a667-1205c0b3528b"
+  }
+}

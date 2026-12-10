@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["don_hang","kich_ban_cam_ket"]
+
+ref table don_hang
+ref table kich_ban_cam_ket
+ref table DateTableTemplate_49a2c72c-c267-4e3b-a342-a58045c05128
+ref table LocalDateTable_5ea5882d-55ba-4038-89b3-9f271542e8c9
+
+ref cultureInfo en-US
+

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "465d1427e531b995efb1",
+  "position": {
+    "x": 16,
+    "y": 132,
+    "z": 3000,
+    "height": 290,
+    "width": 616,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Phương thức giao"
+                }
+              },
+              "queryRef": "don_hang.Phương thức giao",
+              "nativeQueryRef": "Phương thức giao",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Kết quả dự báo"
+                }
+              },
+              "queryRef": "don_hang.Kết quả dự báo",
+              "nativeQueryRef": "Kết quả dự báo"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Đơn test"
+                }
+              },
+              "queryRef": "don_hang.Đơn test",
+              "nativeQueryRef": "Đơn test"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kết quả dự báo trên tập test'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

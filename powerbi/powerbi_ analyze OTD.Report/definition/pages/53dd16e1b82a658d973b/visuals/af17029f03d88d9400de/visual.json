@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "af17029f03d88d9400de",
+  "position": {
+    "x": 964,
+    "y": 88,
+    "z": 6000,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Tỷ lệ hủy"
+                }
+              },
+              "queryRef": "don_hang.Tỷ lệ hủy",
+              "nativeQueryRef": "Tỷ lệ hủy"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

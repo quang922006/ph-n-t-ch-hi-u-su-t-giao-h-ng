@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "ce1018afe5339146d7dc",
+  "position": {
+    "x": 16,
+    "y": 452,
+    "z": 9000,
+    "height": 256,
+    "width": 1248,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Tháng đặt"
+                }
+              },
+              "queryRef": "don_hang.Tháng đặt",
+              "nativeQueryRef": "Tháng đặt",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Phương thức giao"
+                }
+              },
+              "queryRef": "don_hang.Phương thức giao",
+              "nativeQueryRef": "Phương thức giao"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Tỷ lệ trễ"
+                }
+              },
+              "queryRef": "don_hang.Tỷ lệ trễ",
+              "nativeQueryRef": "Tỷ lệ trễ"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ trễ theo tháng và phương thức giao'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

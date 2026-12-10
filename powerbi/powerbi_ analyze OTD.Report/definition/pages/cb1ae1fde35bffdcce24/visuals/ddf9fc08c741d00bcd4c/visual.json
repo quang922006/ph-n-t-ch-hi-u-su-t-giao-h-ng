@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ddf9fc08c741d00bcd4c",
+  "position": {
+    "x": 858,
+    "y": 16,
+    "z": 2000,
+    "height": 100,
+    "width": 406,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Báo nhầm (test)"
+                }
+              },
+              "queryRef": "don_hang.Báo nhầm (test)",
+              "nativeQueryRef": "Báo nhầm (test)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

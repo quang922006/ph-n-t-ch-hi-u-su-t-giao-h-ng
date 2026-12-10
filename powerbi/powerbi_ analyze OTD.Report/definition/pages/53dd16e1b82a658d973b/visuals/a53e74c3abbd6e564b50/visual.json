@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "a53e74c3abbd6e564b50",
+  "position": {
+    "x": 648,
+    "y": 12,
+    "z": 2000,
+    "height": 64,
+    "width": 616,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Ngày đặt"
+                }
+              },
+              "queryRef": "don_hang.Ngày đặt",
+              "nativeQueryRef": "Ngày đặt",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

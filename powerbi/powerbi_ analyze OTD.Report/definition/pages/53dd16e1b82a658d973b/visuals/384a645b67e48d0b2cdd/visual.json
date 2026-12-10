@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "384a645b67e48d0b2cdd",
+  "position": {
+    "x": 332,
+    "y": 88,
+    "z": 4000,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "don_hang"
+                    }
+                  },
+                  "Property": "Tỷ lệ đúng hẹn (OTD)"
+                }
+              },
+              "queryRef": "don_hang.Tỷ lệ đúng hẹn (OTD)",
+              "nativeQueryRef": "Tỷ lệ đúng hẹn (OTD)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
