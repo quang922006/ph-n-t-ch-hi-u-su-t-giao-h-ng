@@ -16,6 +16,7 @@
 # %% Setup
 from pathlib import Path
 import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, export_text
 
 ROOT = Path(__file__).resolve().parents[1]   # thư mục gốc repo
 DATA = ROOT / "data" / "raw" / "DataCoSupplyChainDataset.csv"   # tải từ Kaggle, xem README
@@ -123,7 +124,18 @@ print(by_hour.round(3))
 for col in ["Customer Segment", "Type"]:
     print(vs_expected(col).round(3), "\n")
 
-# %% 8. Tóm tắt
+# %% 8. Cây quyết định – để thuật toán tự tìm luật gây trễ, đối chiếu với bước 4–7
+# Mục đích GIẢI THÍCH, không dự báo: fit trên toàn bộ đơn, không báo AUC (sẽ cao ảo).
+# Cây nông + lá lớn để chỉ giữ nhánh có ý nghĩa.
+X = pd.get_dummies(ship[["mode", "Market", "Order Region", "Customer Segment", "Type"]]).assign(
+    hour=ship["hour"], weekday=ship["order_date"].dt.dayofweek, items=ship["items"], sales=ship["sales"])
+tree = DecisionTreeClassifier(max_depth=3, min_samples_leaf=200, random_state=0).fit(X, ship["late"])
+tree_rules = export_text(tree, feature_names=list(X.columns))
+print(tree_rules)
+print("Nhánh tách ra mà hai bên cùng class (vd trong Standard Class) là nhiễu: cây không tìm được luật.")
+assert "mode_Same Day" in tree_rules and "hour <= 11.50" in tree_rules, "cây không tìm lại mốc 12h của Same Day"
+
+# %% 9. Tóm tắt
 s = kpi(ship)
 print(f"""
 OTD {s.otd_rate:.1%} | trễ {s.late_rate:.1%} | hủy {orders['canceled'].mean():.1%}
@@ -132,7 +144,7 @@ Mode trễ nhất: {by_mode['late_rate'].idxmax()} ({by_mode['late_rate'].max():
 Region lệch kỳ vọng nhiều nhất: {by_region['gap'].abs().idxmax()} ({by_region.loc[by_region['gap'].abs().idxmax(), 'gap']:+.1%})
 """)
 # Ghi chú cho bước dự báo trễ: loại status, days_real, ship_date, delay (rò rỉ nhãn `late`).
-# %% 9. Xuất bảng cấp đơn cho bước modeling
+# %% 10. Xuất bảng cấp đơn cho bước modeling
 PROCESSED = ROOT / "data" / "processed"
 PROCESSED.mkdir(parents=True, exist_ok=True)
 orders.drop(columns=["month"]).to_parquet(PROCESSED / "orders.parquet")
