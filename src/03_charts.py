@@ -1,6 +1,6 @@
 # Vẽ biểu đồ báo cáo hiệu suất giao hàng.
-# Chạy: python charts/ve_bieu_do.py  -> PNG trong charts/
-# Cần chạy eda.py trước (tạo data/processed/orders.parquet). Script chạy lại models.py (~15 giây).
+# Chạy: python src/03_charts.py  -> PNG trong reports/figures/
+# Cần chạy src/01_eda.py trước. Script chạy lại src/02_models.py (~15 giây).
 import contextlib
 import io
 import runpy
@@ -15,8 +15,8 @@ from matplotlib.ticker import PercentFormatter
 from matplotlib.transforms import ScaledTranslation
 from sklearn.metrics import accuracy_score, roc_auc_score
 
-ROOT = Path(r"e:\phân tích hiệu suất giao hàng")
-OUT = ROOT / "charts"
+ROOT = Path(__file__).resolve().parents[1]   # thư mục gốc repo
+OUT = ROOT / "reports" / "figures"
 
 # Màu: 4 phương thức giao = 4 slot categorical đầu (đã kiểm tra CVD), trạng thái dùng màu status.
 MODE_ORDER = ["Same Day", "First Class", "Second Class", "Standard Class"]
@@ -58,7 +58,7 @@ ship["hour"] = ship["order_date"].dt.hour
 ship["expected"] = ship["mode"].map(ship.groupby("mode")["late"].mean())   # tỷ lệ trễ kỳ vọng theo mix mode
 
 with contextlib.redirect_stdout(io.StringIO()):
-    M = runpy.run_path(str(ROOT / "models.py"))
+    M = runpy.run_path(str(ROOT / "src" / "02_models.py"))
 
 
 # %% 01. Tình trạng giao hàng
@@ -237,7 +237,7 @@ header(fig, "Mô hình đã chạm mức trần: hơn baseline khoảng 3 điể
 fig.subplots_adjust(top=0.9, wspace=0.08)
 save(fig, "09_so_sanh_mo_hinh")
 
-# %% 10. Lỗi dự báo theo mode (hybrid, ngưỡng đang dùng trong models.py)
+# %% 10. Lỗi dự báo theo mode (hybrid, ngưỡng đang dùng trong 02_models.py)
 X = M["X"]
 pred = M["proba_all"] >= X["mode"].map(M["mode_thr"][M["THR_METRIC"]]).to_numpy()
 e = pd.DataFrame({"mode": X["mode"], "late": y, "pred": pred})[te.to_numpy()]

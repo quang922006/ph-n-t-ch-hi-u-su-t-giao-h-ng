@@ -323,7 +323,7 @@ table don_hang
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("e:\phân tích hiệu suất giao hàng\powerbi\don_hang.csv"),[Delimiter=",", Columns=29, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("e:\phân tích hiệu suất giao hàng\data\powerbi\don_hang.csv"),[Delimiter=",", Columns=29, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"Tập dữ liệu", "Xác suất trễ", "Ngưỡng", "Dự báo trễ", "Kết quả dự báo"}),
 				    Typed = Table.TransformColumnTypes(Blanks, {{"Mã đơn", Int64.Type}, {"Ngày đặt", type datetime}, {"Tháng đặt", type date}, {"Giờ đặt", Int64.Type}, {"Buổi đặt", type text}, {"Thứ", type text}, {"Thứ (số)", Int64.Type}, {"Cuối tuần", type text}, {"Phương thức giao", type text}, {"Thứ tự phương thức", Int64.Type}, {"Tình trạng giao", type text}, {"Trễ", Int64.Type}, {"Đúng hẹn", Int64.Type}, {"Hủy", Int64.Type}, {"Ngày cam kết", Int64.Type}, {"Ngày thực tế", Int64.Type}, {"Độ trễ (ngày)", Int64.Type}, {"Thị trường", type text}, {"Khu vực", type text}, {"Quốc gia", type text}, {"Nhóm khách hàng", type text}, {"Hình thức thanh toán", type text}, {"Số dòng sản phẩm", Int64.Type}, {"Giá trị đơn", type number}, {"Tập dữ liệu", type text}, {"Xác suất trễ", type number}, {"Ngưỡng", type number}, {"Dự báo trễ", Int64.Type}, {"Kết quả dự báo", type text}}, "en-US")

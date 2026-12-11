@@ -11,13 +11,12 @@ from sklearn.metrics import (accuracy_score, brier_score_loss, f1_score, log_los
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-# Đường dẫn cứng: __file__ không có khi chạy từng cell trong VS Code
-ROOT = Path(r"e:\phân tích hiệu suất giao hàng")
+ROOT = Path(__file__).resolve().parents[1]   # thư mục gốc repo
 PROCESSED = ROOT / "data" / "processed"
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", 30)
 
-# %% 1. Đọc bảng đơn hàng đã làm sạch từ eda.py
+# %% 1. Đọc bảng đơn hàng đã làm sạch từ 01_eda.py
 orders = pd.read_parquet(PROCESSED / "orders.parquet")
 orders = orders[~orders["canceled"]]          # bỏ đơn hủy
 orders = orders.reset_index().sort_values("order_date", ignore_index=True)   # Order Id thành cột

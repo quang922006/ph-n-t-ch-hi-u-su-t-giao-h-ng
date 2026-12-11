@@ -4,7 +4,7 @@
   "artifacts": [
     {
       "report": {
-        "path": "powerbi_ analyze OTD.Report"
+        "path": "delivery_performance.Report"
       }
     }
   ],

@@ -1,4 +1,4 @@
-# Kiểm thử models.py: chạy `python test_models.py` (chạy lại cả models.py, ~10 giây).
+# Kiểm thử src/02_models.py: chạy `python tests/test_models.py` (chạy lại cả mô hình, ~15 giây).
 import runpy
 from pathlib import Path
 
@@ -7,8 +7,8 @@ import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import roc_auc_score
 
-ROOT = Path(r"e:\phân tích hiệu suất giao hàng")
-ns = runpy.run_path(str(ROOT / "models.py"))
+ROOT = Path(__file__).resolve().parents[1]   # thư mục gốc repo
+ns = runpy.run_path(str(ROOT / "src" / "02_models.py"))
 orders, X, y = ns["orders"], ns["X"], ns["y"]
 tr, va, te = ns["tr"], ns["va"], ns["te"]
 proba_all, best, best_thr = ns["proba_all"], ns["best"], ns["best_thr"]

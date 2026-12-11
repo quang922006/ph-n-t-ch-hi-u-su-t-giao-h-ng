@@ -36,7 +36,7 @@ table kich_ban_cam_ket
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("e:\phân tích hiệu suất giao hàng\powerbi\kich_ban_cam_ket.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("e:\phân tích hiệu suất giao hàng\data\powerbi\kich_ban_cam_ket.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Headers, {{"Thứ tự", Int64.Type}, {"Kịch bản", type text}, {"Tỷ lệ trễ kịch bản", type number}}, "en-US")
 				in

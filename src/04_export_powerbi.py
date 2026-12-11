@@ -1,14 +1,14 @@
 # Xuất bảng dữ liệu cho Power BI.
-# Chạy: python powerbi/xuat_powerbi.py  (cần chạy eda.py và models.py trước)
-# Kết quả: powerbi/don_hang.csv, powerbi/kich_ban_cam_ket.csv
+# Chạy: python src/04_export_powerbi.py  (cần chạy 01_eda.py và 02_models.py trước)
+# Kết quả: data/powerbi/don_hang.csv, data/powerbi/kich_ban_cam_ket.csv (nguồn của powerbi/delivery_performance.pbip)
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(r"e:\phân tích hiệu suất giao hàng")
+ROOT = Path(__file__).resolve().parents[1]   # thư mục gốc repo
 PROCESSED = ROOT / "data" / "processed"
-OUT = ROOT / "powerbi"
+OUT = ROOT / "data" / "powerbi"
 
 orders = pd.read_parquet(PROCESSED / "orders.parquet").reset_index()
 pred = pd.read_csv(PROCESSED / "predictions.csv", encoding="utf-8-sig",

@@ -2,9 +2,11 @@
 
 ## 0. Mở dashboard có sẵn
 
-1. Mở `powerbi_ analyze OTD.pbip` bằng Power BI Desktop.
-2. **Home → Refresh** để nạp dữ liệu từ 2 file CSV (lần đầu bắt buộc).
-3. Đối chiếu số liệu với mục 5.
+1. Tạo dữ liệu nguồn nếu chưa có (mục 1): `data/powerbi/don_hang.csv`, `data/powerbi/kich_ban_cam_ket.csv`.
+2. Mở `delivery_performance.pbip` bằng Power BI Desktop.
+3. Repo clone về thư mục khác `e:\phân tích hiệu suất giao hàng`: **Transform data → Data source settings →
+   Change Source**, trỏ 2 nguồn tới `data/powerbi/` của repo.
+4. **Home → Refresh** để nạp dữ liệu (lần đầu bắt buộc), rồi đối chiếu số liệu với mục 5.
 
 Dashboard có 3 trang: **Tổng quan**, **Nguyên nhân**, **Dự báo & kịch bản** (bố cục như mục 4).
 Các mục 2–4 chỉ cần khi dựng lại từ đầu.
@@ -12,9 +14,10 @@ Các mục 2–4 chỉ cần khi dựng lại từ đầu.
 ## 1. Tạo lại dữ liệu (khi dữ liệu gốc thay đổi)
 
 ```
-python eda.py
-python models.py
-python powerbi/xuat_powerbi.py
+pip install -r requirements.txt
+python src/01_eda.py
+python src/02_models.py
+python src/04_export_powerbi.py
 ```
 
 Sau khi chạy lại, mở file Power BI → **Home → Refresh** để nạp số liệu mới.
@@ -22,8 +25,8 @@ Nếu chuyển thư mục dự án: **Transform data → Data source settings �
 
 ## 2. Nạp dữ liệu
 
-1. Power BI Desktop → **Get data → Text/CSV** → chọn `powerbi/don_hang.csv` → **Load**.
-2. Làm lại với `powerbi/kich_ban_cam_ket.csv`.
+1. Power BI Desktop → **Get data → Text/CSV** → chọn `data/powerbi/don_hang.csv` → **Load**.
+2. Làm lại với `data/powerbi/kich_ban_cam_ket.csv`.
 3. Kiểm tra kiểu dữ liệu (Table view):
    - `Ngày đặt`: Date/Time. `Tháng đặt`: Date.
    - `Xác suất trễ`, `Tỷ lệ trễ kịch bản`: Decimal, Format → Percentage.

@@ -1,62 +1,67 @@
 # Phân tích hiệu suất giao hàng – DataCo Supply Chain
 
-Dữ liệu: 180.519 dòng sản phẩm = 65.752 đơn hàng, 01/2015–01/2018, 5 thị trường, 164 quốc gia.
-Đơn vị phân tích: **đơn hàng** (thông tin giao hàng giống nhau cho mọi sản phẩm trong 1 đơn).
+Phân tích 65.752 đơn hàng (01/2015–01/2018, 5 thị trường, 164 quốc gia) để trả lời: giao đúng hẹn tới đâu, trễ ở đâu, vì sao, và dự báo được đơn trễ không.
+
+![Dashboard tổng quan](powerbi/dashboard_overview.png)
+
+## 3 insight chính
+
+1. **57,3% đơn giao trễ vì cam kết thời gian giao đặt sai, không phải do vận hành.**
+   First Class cam kết 1 ngày nhưng luôn giao 2 ngày (trễ 100%). Second Class cam kết 2 ngày nhưng giao trung bình 4 ngày, chậm bằng Standard (trễ 80%).
+2. **Same Day có giờ chốt đơn 12h nhưng cam kết không nêu.**
+   Đặt trước 12h: 0% trễ. Đặt từ 12h: 100% trễ.
+   Khu vực, thời gian, nhóm khách, thanh toán, số lượng hàng đều không ảnh hưởng (chênh < 1–2 điểm %).
+3. **Sửa cam kết hiệu quả hơn mọi mô hình dự báo.**
+   Mô hình tốt nhất đạt accuracy 72,4% (AUC 0,778), đã chạm mức trần của dữ liệu. Phần sai còn lại ở Second/Standard Class là ngẫu nhiên.
+   Chỉ cần First Class cam kết 2 ngày và Same Day đặt sau 12h cam kết 1 ngày: tỷ lệ trễ giảm từ 57,3% xuống 39,4%. Thêm Second Class 4 ngày, Standard Class 5 ngày: còn 19,8%.
+
+Chi tiết: 12 biểu đồ trong [reports/figures/](reports/figures/), dashboard Power BI trong [powerbi/](powerbi/).
+
+## Dữ liệu
+
+[DataCo Smart Supply Chain for Big Data Analysis](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis) (Kaggle).
+Tải `DataCoSupplyChainDataset.csv` về `data/raw/`. Thư mục `data/` không được đẩy lên repo (dữ liệu gốc có tên, địa chỉ khách hàng).
 
 ## Cấu trúc
 
-| Đường dẫn | Nội dung |
-|---|---|
-| `DataCoSupplyChainDataset.csv/DataCoSupplyChainDataset.csv` | Dữ liệu gốc (encoding latin-1) |
-| `eda.py` | Làm sạch, gom về cấp đơn, phân tích KPI → `data/processed/orders.parquet`, biểu đồ nháp `eda_out/` |
-| `models.py` | Mô hình dự báo đơn trễ (hybrid: quy tắc + HGB) → `data/processed/predictions.csv` |
-| `test_models.py` | Kiểm thử mô hình (24 kiểm tra) |
-| `charts/` | 12 biểu đồ cho báo cáo + script `ve_bieu_do.py` |
-| `powerbi/` | Dữ liệu cho Power BI (`don_hang.csv`, `kich_ban_cam_ket.csv`), `HUONG_DAN.md`, file Power BI |
-
-## Chạy lại từ đầu
-
-Cần Python 3 với `pandas`, `pyarrow`, `scikit-learn`, `matplotlib`. Chạy đúng thứ tự:
-
 ```
-python eda.py                    # 1. làm sạch + EDA
-python models.py                 # 2. huấn luyện, dự báo
-python test_models.py            # 3. kiểm thử (phải 24/24 pass)
-python charts/ve_bieu_do.py      # 4. biểu đồ
-python powerbi/xuat_powerbi.py   # 5. dữ liệu Power BI, rồi Refresh trong Power BI
+├── src/
+│   ├── 01_eda.py              làm sạch, gom về cấp đơn, phân tích KPI -> data/processed/orders.parquet
+│   ├── 02_models.py           mô hình dự báo đơn trễ -> data/processed/predictions.csv
+│   ├── 03_charts.py           12 biểu đồ -> reports/figures/
+│   └── 04_export_powerbi.py   bảng cho Power BI -> data/powerbi/
+├── tests/test_models.py       24 kiểm thử cho mô hình
+├── reports/figures/           biểu đồ cho báo cáo
+└── powerbi/                   delivery_performance.pbip (Power BI Project), HUONG_DAN.md
 ```
 
-Đường dẫn thư mục được ghi cứng trong các script (`ROOT = ...`): đổi nếu chuyển thư mục.
+## Chạy lại
 
-## KPI
+```
+pip install -r requirements.txt
+python src/01_eda.py
+python src/02_models.py
+python tests/test_models.py        # phải 24/24 pass
+python src/03_charts.py
+python src/04_export_powerbi.py    # rồi mở powerbi/delivery_performance.pbip -> Refresh
+```
 
-- **Tỷ lệ đúng hẹn (OTD)** = (giao đúng hạn + giao sớm) / đơn không hủy
-- **Tỷ lệ trễ** = đơn giao trễ / đơn không hủy
-- **Độ trễ** = số ngày thực tế − số ngày cam kết
-- **Tỷ lệ hủy** = đơn hủy / tổng đơn (gồm cả đơn nghi gian lận)
+Mở Power BI lần đầu: xem [powerbi/HUONG_DAN.md](powerbi/HUONG_DAN.md).
 
-## Kết quả chính
+## Phương pháp
 
-1. **OTD chỉ 42,7%, trễ 57,3%, hủy 4,3%.** Ổn định suốt 3 năm.
-2. **Trễ do cam kết của phương thức giao đặt sai:**
+- **Đơn vị phân tích là đơn hàng**: thông tin giao hàng giống nhau cho mọi sản phẩm trong đơn.
+- **KPI:** OTD = (đúng hạn + sớm) / đơn không hủy. Tỷ lệ trễ = trễ / đơn không hủy. Tỷ lệ hủy = hủy / tổng đơn.
+- **So sánh công bằng:** tỷ lệ trễ của mỗi khu vực, nhóm khách... được so với mức kỳ vọng theo mix phương thức giao.
+- **Mô hình hybrid:** quy tắc cố định cho First Class và Same Day; `HistGradientBoostingClassifier` cho Second và Standard Class.
+  Chỉ dùng thông tin có lúc đặt hàng. Chia train/val/test theo thời gian.
 
-   | Phương thức | Cam kết | Thực tế | Tỷ lệ trễ |
-   |---|---|---|---|
-   | First Class | 1 ngày | luôn 2 ngày | 100% |
-   | Second Class | 2 ngày | 2–6 ngày (TB 4) | 80% |
-   | Same Day | 0 ngày | trước 12h: 0 ngày, từ 12h: 1 ngày | 48% |
-   | Standard Class | 4 ngày | 2–6 ngày (TB 4) | 40% |
-
-3. **Không ảnh hưởng:** khu vực, quốc gia, tháng, thứ, cuối tuần, nhóm khách, hình thức thanh toán,
-   ngành hàng, số lượng hàng (chênh < 1–2 điểm % sau khi tính đến phương thức giao).
-4. **Mô hình dự báo:** AUC 0,778, accuracy 72,4% trên test (baseline theo phương thức giao: 0,744 / 69,5%).
-   Đã chạm mức trần: phần sai còn lại (Second/Standard Class) là ngẫu nhiên với dữ liệu hiện có.
-   Muốn tốt hơn cần dữ liệu vận hành (kho, hãng vận chuyển, tồn kho, thời điểm lấy hàng).
-5. **Khuyến nghị – sửa cam kết:** First Class 2 ngày + Same Day đặt sau 12h cam kết 1 ngày → trễ còn 39,4%;
-   thêm Second Class 4 ngày → 31,6%; thêm Standard Class 5 ngày → 19,8%.
+| Mô hình (tập test) | AUC | Accuracy |
+|---|---|---|
+| Baseline theo phương thức giao | 0,744 | 69,5% |
+| Hybrid | 0,778 | 72,4% |
 
 ## Giới hạn
 
-- Dữ liệu có dấu hiệu mô phỏng (số ngày giao phân bố đều, quy tắc cứng): kết luận cần kiểm chứng với dữ liệu vận hành thật.
-- Không có khoảng cách vận chuyển; `Latitude`/`Longitude` không rõ là tọa độ điểm nào.
-- Dữ liệu gốc chứa tên và địa chỉ khách hàng: không chia sẻ file gốc ra ngoài. Các file trong `data/`, `charts/`, `powerbi/` không chứa thông tin cá nhân.
+- Dữ liệu có dấu hiệu mô phỏng: số ngày giao phân bố đều, quy tắc cứng. Kết luận cần kiểm chứng với dữ liệu vận hành thật.
+- Không có khoảng cách, kho, hãng vận chuyển, tồn kho: muốn dự báo tốt hơn cần các dữ liệu này.
